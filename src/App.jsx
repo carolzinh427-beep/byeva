@@ -2,10 +2,10 @@ import React from 'react';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import PhilosophySection from './components/PhilosophySection';
-import TreatmentsSection from './components/TreatmentsSection';
-import ExperienceSection from './components/ExperienceSection';
-import TestimonialsSection from './components/TestimonialsSection';
+import AboutSection from './components/AboutSection';
+import PillarsSection from './components/PillarsSection';
+import ServicesSection from './components/ServicesSection';
+import TeasAndCraftsSection from './components/TeasAndCraftsSection';
 import BookingSection from './components/BookingSection';
 import Footer from './components/Footer';
 import { MessageCircle } from 'lucide-react';
@@ -33,10 +33,10 @@ function MainContent() {
       <Navbar />
       <main className="flex-1">
         <Hero />
-        <PhilosophySection />
-        <TreatmentsSection />
-        <ExperienceSection />
-        <TestimonialsSection />
+        <AboutSection />
+        <PillarsSection />
+        <ServicesSection />
+        <TeasAndCraftsSection />
         <BookingSection />
       </main>
       <Footer />

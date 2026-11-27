@@ -11,7 +11,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 30) {
+      if (window.scrollY > 25) {
         setIsScrolled(true);
       } else {
         setIsScrolled(false);
@@ -22,7 +22,6 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu on resize to desktop
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 1024) {
@@ -33,7 +32,6 @@ export default function Navbar() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = 'hidden';
@@ -47,50 +45,59 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled
-            ? 'bg-cream/92 backdrop-blur-md border-b border-border-stone/70 py-3 shadow-[0_4px_20px_rgba(26,41,34,0.04)]'
-            : 'bg-transparent py-5 sm:py-6'
+            ? 'bg-cream/92 backdrop-blur-md border-b border-border-stone/70 py-2.5 sm:py-3 shadow-[0_4px_20px_rgba(26,41,34,0.04)]'
+            : 'bg-transparent py-4 sm:py-6'
         }`}
       >
         <div className="max-w-6xl mx-auto px-5 sm:px-8 flex items-center justify-between">
-          {/* Logo on the left */}
+          
+          {/* Logo ao lado sem fundo na navbar */}
           <a
             href="#"
-            className="group flex flex-col items-start focus:outline-none"
+            className="group flex items-center space-x-3 focus:outline-none"
             aria-label="AMA-TE by Eva Carreira - Página Inicial"
           >
-            <span className="font-serif text-2xl sm:text-3xl font-medium tracking-[0.18em] text-charcoal transition-colors group-hover:text-green-deep">
-              AMA-TE
-            </span>
-            <span className="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.25em] text-charcoal-muted group-hover:text-green-soft -mt-0.5">
-              by Eva Carreira
-            </span>
+            {/* Logo image with transparent background */}
+            <img
+              src="/images/logo-amate-transparent.png"
+              alt="AMA-TE by Eva Carreira"
+              className="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105"
+            />
+            <div className="flex flex-col">
+              <span className="font-serif text-xl sm:text-2xl font-medium tracking-[0.14em] text-green-deep transition-colors">
+                AMA-TE
+              </span>
+              <span className="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.2em] text-charcoal-muted -mt-0.5">
+                by Eva Carreira
+              </span>
+            </div>
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-8 text-[13px] uppercase tracking-[0.18em] font-medium text-charcoal/80">
+          <nav className="hidden lg:flex items-center space-x-7 text-[12px] uppercase tracking-[0.16em] font-medium text-charcoal/80">
             <a
-              href="#tratamentos"
+              href="#sobre"
               className="hover:text-green-deep transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-green-deep hover:after:w-full after:transition-all"
             >
-              {t.treatments}
+              {t.about}
             </a>
             <a
-              href="#filosofia"
+              href="#pilares"
               className="hover:text-green-deep transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-green-deep hover:after:w-full after:transition-all"
             >
-              {t.philosophy}
+              {t.pillars}
             </a>
             <a
-              href="#experiencia"
+              href="#servicos"
               className="hover:text-green-deep transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-green-deep hover:after:w-full after:transition-all"
             >
-              {t.experience}
+              {t.services}
             </a>
             <a
-              href="#avaliacoes"
+              href="#chas"
               className="hover:text-green-deep transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-green-deep hover:after:w-full after:transition-all"
             >
-              {t.testimonials}
+              {t.teas}
             </a>
             <a
               href="#contactos"
@@ -101,7 +108,7 @@ export default function Navbar() {
           </nav>
 
           {/* Right side: Language Selector + Book CTA */}
-          <div className="hidden sm:flex items-center space-x-6">
+          <div className="hidden sm:flex items-center space-x-5">
             {/* Discrete PT | EN Selector */}
             <div className="flex items-center space-x-1.5 text-xs font-medium tracking-wider text-charcoal/70 bg-cream/70 border border-border-stone px-2.5 py-1 rounded-full">
               <button
@@ -143,7 +150,6 @@ export default function Navbar() {
 
           {/* Mobile Right Controls: Language Selector + Hamburger */}
           <div className="flex sm:hidden items-center space-x-3">
-            {/* Discrete PT | EN on mobile */}
             <div className="flex items-center space-x-1 text-[11px] font-medium tracking-wider text-charcoal/80 bg-cream/90 border border-border-stone px-2 py-0.5 rounded-full">
               <button
                 onClick={() => setLang('pt')}
@@ -160,7 +166,6 @@ export default function Navbar() {
               </button>
             </div>
 
-            {/* Mobile Menu Toggle Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 -mr-2 text-charcoal focus:outline-none"
@@ -173,42 +178,41 @@ export default function Navbar() {
               )}
             </button>
           </div>
+
         </div>
       </header>
 
-      {/* Mobile Menu Drawer (Minimalist & Solid) */}
+      {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-cream flex flex-col justify-between pt-24 pb-8 px-6 sm:hidden animate-in fade-in duration-300 overflow-y-auto"
-        >
-          <div className="flex flex-col space-y-6 pt-4">
+        <div className="fixed inset-0 z-40 bg-cream flex flex-col justify-between pt-24 pb-8 px-6 sm:hidden animate-in fade-in duration-300 overflow-y-auto">
+          <div className="flex flex-col space-y-5 pt-4">
             <a
-              href="#tratamentos"
+              href="#sobre"
               onClick={() => setMobileMenuOpen(false)}
               className="font-serif text-2xl text-charcoal hover:text-green-deep transition-colors py-2 border-b border-border-stone/60"
             >
-              {t.treatments}
+              {t.about}
             </a>
             <a
-              href="#filosofia"
+              href="#pilares"
               onClick={() => setMobileMenuOpen(false)}
               className="font-serif text-2xl text-charcoal hover:text-green-deep transition-colors py-2 border-b border-border-stone/60"
             >
-              {t.philosophy}
+              {t.pillars}
             </a>
             <a
-              href="#experiencia"
+              href="#servicos"
               onClick={() => setMobileMenuOpen(false)}
               className="font-serif text-2xl text-charcoal hover:text-green-deep transition-colors py-2 border-b border-border-stone/60"
             >
-              {t.experience}
+              {t.services}
             </a>
             <a
-              href="#avaliacoes"
+              href="#chas"
               onClick={() => setMobileMenuOpen(false)}
               className="font-serif text-2xl text-charcoal hover:text-green-deep transition-colors py-2 border-b border-border-stone/60"
             >
-              {t.testimonials}
+              {t.teas}
             </a>
             <a
               href="#contactos"
@@ -219,13 +223,13 @@ export default function Navbar() {
             </a>
           </div>
 
-          <div className="flex flex-col space-y-5 pt-8">
+          <div className="flex flex-col space-y-4 pt-8">
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center space-x-2 bg-green-deep text-ivory py-4 rounded-xl text-sm uppercase tracking-[0.18em] font-medium active:scale-[0.98] transition-all"
+              className="w-full flex items-center justify-center space-x-2 bg-green-deep text-ivory py-4 rounded-xl text-xs uppercase tracking-[0.18em] font-medium active:scale-[0.98] transition-all"
             >
               <span>{t.book} (WhatsApp)</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -233,7 +237,7 @@ export default function Navbar() {
 
             <div className="text-center text-xs text-charcoal-muted tracking-wider">
               <p>{COMPANY.location.shortAddress}</p>
-              <p className="mt-1 font-mono">{COMPANY.contact.phone}</p>
+              <p className="mt-1 font-mono">{COMPANY.contact.displayPhone}</p>
             </div>
           </div>
         </div>

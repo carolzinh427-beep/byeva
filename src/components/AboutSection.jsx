@@ -1,7 +1,7 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTENT, REASONS_TO_CHOOSE } from '../data/content';
-import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Heart } from 'lucide-react';
 
 export default function AboutSection() {
   const { lang, whatsappUrl } = useLanguage();
@@ -12,23 +12,36 @@ export default function AboutSection() {
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
-          {/* Authentic Photo of Eva Carreira */}
+          {/* Authentic Dual Photo Composition of Eva Carreira */}
           <div className="lg:col-span-5 order-2 lg:order-1">
             <div className="relative mx-auto max-w-md lg:max-w-none">
               
-              {/* Photo Frame */}
-              <div className="rounded-2xl overflow-hidden bg-ivory border border-border-stone shadow-md aspect-[3/4] sm:aspect-[4/5]">
+              {/* Primary Close-up Portrait in Professional Uniform */}
+              <div className="relative rounded-2xl overflow-hidden bg-ivory border border-border-stone shadow-md aspect-[3/4] sm:aspect-[4/5] z-10">
                 <img
-                  src="/images/eva-carreira.jpg"
-                  alt="Eva Carreira Terapeuta Holística e Integrativa no Cartaxo"
+                  src="/images/eva-carreira-retrato.png"
+                  alt="Eva Carreira Terapeuta e Fundadora da AMA-TE no Cartaxo"
                   className="w-full h-full object-cover img-subtle-zoom"
                   loading="lazy"
                 />
               </div>
 
-              {/* Photo Label */}
-              <div className="mt-3 px-1 flex justify-between items-center text-xs text-charcoal-muted uppercase tracking-[0.16em]">
-                <span className="font-medium text-charcoal">Eva Carreira</span>
+              {/* Secondary Inset Photo on the Sanctuary Swing */}
+              <div className="absolute -bottom-6 -right-4 sm:-bottom-8 sm:-right-6 w-32 sm:w-44 aspect-[3/4] rounded-xl overflow-hidden border-2 border-cream shadow-xl z-20 bg-ivory hidden xs:block">
+                <img
+                  src="/images/eva-carreira.jpg"
+                  alt="Eva Carreira no espaço AMA-TE Cartaxo"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+
+              {/* Photo Caption */}
+              <div className="mt-4 px-1 flex justify-between items-center text-xs text-charcoal-muted uppercase tracking-[0.16em]">
+                <span className="font-medium text-charcoal flex items-center gap-1.5">
+                  <span>Eva Carreira</span>
+                  <Heart className="w-3 h-3 text-warm-terracotta fill-warm-terracotta/40" />
+                </span>
                 <span>Cartaxo, Portugal</span>
               </div>
             </div>
@@ -48,7 +61,7 @@ export default function AboutSection() {
             </div>
 
             {/* Core Motto Callout */}
-            <div className="mt-6 p-4 sm:p-5 bg-ivory border-l-2 border-green-deep rounded-r-xl w-full">
+            <div className="mt-6 p-4 sm:p-5 bg-ivory border-l-2 border-green-deep rounded-r-xl w-full shadow-sm">
               <p className="font-serif text-lg sm:text-xl text-green-deep font-normal italic">
                 "{t.finalQuote}"
               </p>

@@ -8,10 +8,20 @@ export default function ServicesSection() {
   const { lang } = useLanguage();
   const t = CONTENT[lang].servicesSection;
 
+  // Real sanctuary photos provided by Eva Carreira
   const categoryImages = [
-    "/images/hero-candlelit-sanctuary.jpg",
-    "/images/detail-placeholder.jpg",
-    "/images/venue-suite.jpg"
+    {
+      src: "/images/sala-massagens-real.jpg",
+      alt: "Sala de Massagens Terapêuticas AMA-TE no Cartaxo"
+    },
+    {
+      src: "/images/terapias-buda.jpg",
+      alt: "Alinhamento Energético e Terapias Integrativas AMA-TE"
+    },
+    {
+      src: "/images/gabinete-massagem.png",
+      alt: "Gabinete de Atendimento e Tratamentos AMA-TE"
+    }
   ];
 
   return (
@@ -28,10 +38,11 @@ export default function ServicesSection() {
           </p>
         </div>
 
-        {/* 3 Major Category Pillars */}
+        {/* 3 Major Category Pillars with Real Photography */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {SERVICE_CATEGORIES.map((cat, idx) => {
             const bookingUrl = getTreatmentBookingUrl(cat.title[lang], lang);
+            const imageInfo = categoryImages[idx] || categoryImages[0];
 
             return (
               <div
@@ -39,11 +50,11 @@ export default function ServicesSection() {
                 className="group flex flex-col justify-between bg-cream rounded-2xl overflow-hidden border border-border-stone hover:border-charcoal/20 transition-all duration-300 shadow-sm"
               >
                 <div>
-                  {/* Category Image Header */}
-                  <div className="relative aspect-[16/10] overflow-hidden bg-sand">
+                  {/* Real Sanctuary Image Header */}
+                  <div className="relative aspect-[16/11] overflow-hidden bg-sand">
                     <img
-                      src={categoryImages[idx]}
-                      alt={cat.title[lang]}
+                      src={imageInfo.src}
+                      alt={imageInfo.alt}
                       className="w-full h-full object-cover img-subtle-zoom"
                       loading="lazy"
                     />
@@ -89,6 +100,33 @@ export default function ServicesSection() {
               </div>
             );
           })}
+        </div>
+
+        {/* Real Sanctuary Detail Strip */}
+        <div className="mt-12 sm:mt-16 bg-cream rounded-2xl p-6 sm:p-8 border border-border-stone flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center space-x-4">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shrink-0 border border-border-stone">
+              <img
+                src="/images/espaco-zen-mandala.jpg"
+                alt="Espaço Zen AMA-TE Cartaxo"
+                className="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div>
+              <span className="font-serif text-lg sm:text-xl text-charcoal font-medium block">
+                {lang === 'pt' ? 'O Nosso Espaço no Cartaxo' : 'Our Sanctuary in Cartaxo'}
+              </span>
+              <p className="text-xs sm:text-sm text-charcoal-muted mt-1 font-light">
+                {lang === 'pt'
+                  ? 'Ambiente seguro, privado e acolhedor preparado com amor para cada sessão.'
+                  : 'Safe, private, and comforting space prepared with care for every appointment.'}
+              </p>
+            </div>
+          </div>
+          <span className="text-xs uppercase tracking-[0.18em] font-medium text-green-deep font-mono shrink-0">
+            Cartaxo · Rua Velha 37
+          </span>
         </div>
 
       </div>

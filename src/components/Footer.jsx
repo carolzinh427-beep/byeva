@@ -26,9 +26,9 @@ export default function Footer() {
           {/* 1. Logótipo AMA-TE by Eva Carreira */}
           <div className="flex items-center space-x-3">
             <img
-              src="/images/logo-amate-transparent.png"
+              src="/images/logo-coracao-transparente.png"
               alt="AMA-TE by Eva Carreira"
-              className="h-9 w-auto object-contain brightness-0 invert opacity-90"
+              className="h-8 w-auto object-contain brightness-0 invert opacity-90"
             />
             <div className="flex flex-col items-start text-left">
               <span className="font-serif text-xl font-normal tracking-[0.16em] text-ivory">

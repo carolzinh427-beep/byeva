@@ -67,8 +67,8 @@ export default function AboutSection() {
               </p>
             </div>
 
-            {/* Why Choose AMA-TE Highlights */}
-            <div className="mt-8 space-y-2.5 w-full">
+            {/* Why Choose AMA-TE Highlights (Hidden on Mobile) */}
+            <div className="hidden md:block mt-8 space-y-2.5 w-full">
               <span className="text-xs uppercase tracking-[0.2em] font-medium text-charcoal block mb-3">
                 {lang === 'pt' ? 'Porquê escolher o AMA-TE?' : 'Why choose AMA-TE?'}
               </span>

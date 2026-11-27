@@ -39,11 +39,6 @@ export default function Hero() {
             {t.title}
           </h1>
 
-          {/* Subtitle */}
-          <p className="mt-5 sm:mt-6 text-sm sm:text-base lg:text-lg text-charcoal-muted leading-relaxed font-light">
-            {t.subtitle}
-          </p>
-
           {/* Action CTAs */}
           <div className="mt-8 sm:mt-10 flex flex-col xs:flex-row items-stretch xs:items-center gap-3.5 w-full xs:w-auto">
             {/* Primary WhatsApp CTA */}

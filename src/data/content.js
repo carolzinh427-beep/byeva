@@ -212,7 +212,7 @@ export const CONTENT = {
     hero: {
       motto: "Só o Amor é real.",
       title: "Bem-Estar que Transforma Corpo, Mente e Alma",
-      subtitle: "Um espaço integrativo no Cartaxo dedicado ao cuidado personalizado através de massagens terapêuticas, terapias holísticas, alinhamento energético e autoconhecimento com Eva Carreira.",
+      subtitle: "",
       ctaPrimary: "Marcar Atendimento",
       ctaSecondary: "Conhecer Terapias"
     },
@@ -276,7 +276,7 @@ export const CONTENT = {
     hero: {
       motto: "Only Love is real.",
       title: "Wellness that Transforms Body, Mind and Soul",
-      subtitle: "An integrative sanctuary in Cartaxo dedicated to personalized care through therapeutic massages, holistic therapies, energetic alignment, and mindful guidance by Eva Carreira.",
+      subtitle: "",
       ctaPrimary: "Book Appointment",
       ctaSecondary: "Explore Therapies"
     },
